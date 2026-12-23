@@ -4,7 +4,7 @@ from collections import Counter
 import docx
 from docx.oxml.ns import qn
 
-from prueba import OTRAS_HOJAS, PRIMERA_HOJA, SUBTOTAL, agrupar, alto, repartir
+from document_builder import OTRAS_HOJAS, PRIMERA_HOJA, SUBTOTAL, agrupar, alto, repartir
 
 ps = [dict(enunciado="e" * (40 + n * 5), correcta="ok", distractores=["x", "y", "z"]) for n in range(30)]
 repartir(ps, random.Random(1))
@@ -15,7 +15,7 @@ assert [p for g in gs for p in g] == ps
 assert all(sum(map(alto, g)) + SUBTOTAL <= (OTRAS_HOJAS if i else PRIMERA_HOJA) for i, g in enumerate(gs))
 
 # la plantilla debe conservar hoja carta y las reglas que impiden cortar una pregunta
-d = docx.Document("plantilla.docx")
+d = docx.Document("plantillas/lenguaje/lecturas_complementarias/template.docx")
 assert (round(d.sections[0].page_width.inches, 2), round(d.sections[0].page_height.inches, 2)) == (8.5, 11)
 for p in d.paragraphs:
     if "q.enunciado" in p.text or "{{ a }}" in p.text:

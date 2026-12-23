@@ -1,4 +1,4 @@
-"""Uso: python prueba.py datos.json libro.pdf  ->  salida/prueba.docx y salida/pauta.docx"""
+"""Uso: python document_builder.py datos.json libro.pdf  ->  salida/prueba.docx y salida/pauta.docx"""
 import copy, io, json, math, random, re, sys
 from pathlib import Path
 
@@ -103,7 +103,7 @@ def generar(datos, paginas):
     mitad = math.ceil(len(preguntas) / 2)
     filas = [(n, n + mitad if n + mitad <= len(preguntas) else None) for n in range(1, mitad + 1)]
     prueba, correccion = io.BytesIO(), io.BytesIO()
-    t = DocxTemplate(Path(__file__).with_name("plantilla.docx"))
+    t = DocxTemplate(Path(__file__).parent / "plantillas/lenguaje/lecturas_complementarias/template.docx")
     t.render({**datos, "grupos": agrupar(preguntas), "filas": filas, "puntaje_total": total}, autoescape=True)
     t.save(prueba)
     pauta(datos, total, correccion)

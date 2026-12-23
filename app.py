@@ -6,7 +6,7 @@ from pathlib import Path
 import streamlit as st
 from pypdf import PdfReader
 
-from prueba import generar
+from document_builder import generar
 
 DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 BIBLIOTECA = Path(os.environ.get("BIBLIOTECA") or Path(__file__).with_name("biblioteca"))

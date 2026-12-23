@@ -5,7 +5,7 @@ import docx
 from pypdf import PdfReader
 from streamlit.testing.v1 import AppTest
 
-pdf = Path("efrain_en_la_vega.pdf").read_bytes()
+pdf = Path("biblioteca/Efraín en la Vega.pdf").read_bytes()
 os.environ["BIBLIOTECA"] = biblioteca = tempfile.mkdtemp()
 os.environ["PRUEBAS"] = pruebas = tempfile.mkdtemp()
 
@@ -111,10 +111,10 @@ por_etiqueta(nueva.text_input, "Pregunta")[0].set_value("¿Otra?").run()
 assert len(semillas()) == 3 and len(set(semillas())) == 2
 
 # con los mismos datos, la semilla decide la clave
-from prueba import generar
+from document_builder import generar
 
 datos = json.loads(Path("efrain_en_la_vega.json").read_text())
-paginas = [p.extract_text() for p in PdfReader("efrain_en_la_vega.pdf").pages]
+paginas = [p.extract_text() for p in PdfReader("biblioteca/Efraín en la Vega.pdf").pages]
 
 
 def clave(semilla):
