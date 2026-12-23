@@ -31,7 +31,7 @@ def subir(nombre, contenido):
 
 
 def terminadas():
-    return sorted(Path(pruebas).glob("*.docx"))
+    return sorted(Path(pruebas).rglob("*.docx"))
 
 
 # biblioteca: un libro dañado o con nombre repetido no entra ni reemplaza
@@ -79,10 +79,16 @@ otra.run()
 pulsar(otra, "Guardar prueba")
 assert not otra.error, otra.error
 prueba = next(r for r in terminadas() if "pauta" not in r.name)
-assert prueba.name.startswith("Libro - ") and len(terminadas()) == 2
+assert prueba.name.startswith("libro_") and len(terminadas()) == 2
+assert prueba.parent.name == prueba.stem and len(list(prueba.parent.iterdir())) == 3  # todo en su carpeta
 documento = docx.Document(prueba)
 assert any("¿Segunda?" in p.text for p in documento.paragraphs)
 assert "5° Básicos" in "".join(documento.sections[0].header._element.itertext())  # va en un cuadro de texto
+
+# guardar sin cambios no reescribe una prueba terminada (puede ser un documento importado)
+prueba.write_bytes(b"importada")
+pulsar(otra, "Guardar prueba")
+assert prueba.read_bytes() == b"importada"
 
 # una cita inventada no se acepta, y cambiar una prueba terminada no la modifica
 antes = prueba.read_bytes()
@@ -93,12 +99,12 @@ assert "cita" in otra.error[0].value and prueba.read_bytes() == antes and len(te
 por_etiqueta(otra.text_area, "Cita textual del libro")[0].set_value("").run()
 pulsar(otra, "Guardar prueba")
 assert prueba.read_bytes() == antes and len(terminadas()) == 4
-assert len(list(Path(pruebas).glob("datos/*.json"))) == 2
+assert len(list(Path(pruebas).rglob("*.json"))) == 2
 print("ok app")
 
 # cada prueba nueva tiene su propia semilla; la copia de una prueba terminada la hereda
 def semillas():
-    return [json.loads(r.read_text())["datos"]["semilla"] for r in Path(pruebas).glob("datos/*.json")]
+    return [json.loads(r.read_text())["datos"]["semilla"] for r in Path(pruebas).rglob("*.json")]
 
 
 assert len(semillas()) == 2 and len(set(semillas())) == 1
@@ -111,9 +117,9 @@ por_etiqueta(nueva.text_input, "Pregunta")[0].set_value("¿Otra?").run()
 assert len(semillas()) == 3 and len(set(semillas())) == 2
 
 # con los mismos datos, la semilla decide la clave
-from document_builder import generar
+from document_builder import HABILIDADES, generar
 
-datos = json.loads(Path("efrain_en_la_vega.json").read_text())
+datos = json.loads(Path("examples/efrain_en_la_vega.json").read_text())
 paginas = [p.extract_text() for p in PdfReader("biblioteca/Efraín en la Vega.pdf").pages]
 
 
@@ -124,3 +130,18 @@ def clave(semilla):
 
 assert clave("a") == clave("a") != clave("b")
 print("ok semilla")
+
+# aunque se escriban en otro orden, la prueba presenta las preguntas por habilidad
+mezcladas = {**datos, "preguntas": datos["preguntas"][::-1]}
+filas = docx.Document(io.BytesIO(generar(mezcladas, paginas)[1])).tables[0].rows[1:]
+orden = [HABILIDADES.index(f.cells[2].text) for f in filas]
+assert orden == sorted(orden) and len(set(orden)) > 1
+print("ok habilidades")
+
+# solo el borrador ofrece eliminar, y las pruebas terminadas quedan intactas
+at = abrir()
+assert len([b for b in at.button if b.label == "Sí, eliminar"]) == 1
+pulsar(at, "Sí, eliminar")
+assert len(semillas()) == 2 and len(terminadas()) == 4
+assert not [b for b in at.button if b.label == "Sí, eliminar"]
+print("ok eliminar")

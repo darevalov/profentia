@@ -13,7 +13,7 @@
     "En julio.",
     "En diciembre."
    ],
-   "habilidad": "Literal",
+   "habilidad": "Localizar información",
    "pagina": 3,
    "capitulo": "Primer día de vacaciones",
    "cita": "El primer lunes de enero, Efraín fue despertado por su padre."
@@ -26,7 +26,7 @@
     "Una vela.",
     "Una cuerda."
    ],
-   "habilidad": "Literal",
+   "habilidad": "Localizar información",
    "pagina": 6,
    "capitulo": "El subterráneo",
    "cita": "Su tío se acercó y pasandole una linterna le dijo"
@@ -39,7 +39,7 @@
     "En el bolsillo de un maniquí.",
     "Debajo de un viejo sofá."
    ],
-   "habilidad": "Literal",
+   "habilidad": "Localizar información",
    "pagina": 8,
    "capitulo": "El canto misterioso",
    "cita": "un viejo reloj con una cadena que en su extremo tenía una pequeña llave plateada"
@@ -52,7 +52,7 @@
     "Collares y anillos de plata.",
     "Cartas y mapas de un tesoro."
    ],
-   "habilidad": "Literal",
+   "habilidad": "Localizar información",
    "pagina": 9,
    "capitulo": "El canto misterioso",
    "cita": "encontró numerosas fotos y dibujos, algunos acompañados de poesías"
@@ -65,7 +65,7 @@
     "Los pasos de un hombre viejo.",
     "El llanto de una guagua."
    ],
-   "habilidad": "Literal",
+   "habilidad": "Localizar información",
    "pagina": 9,
    "capitulo": "El canto misterioso",
    "cita": "comenzó a escuchar la voz de una niña cantando"
@@ -78,7 +78,7 @@
     "En un camión.",
     "Sobre un caballo."
    ],
-   "habilidad": "Literal",
+   "habilidad": "Localizar información",
    "pagina": 11,
    "capitulo": "El Sopita",
    "cita": "Efraín se instaló cómodamente sobre el carretón"
@@ -91,7 +91,7 @@
     "Nueve años.",
     "Quince años."
    ],
-   "habilidad": "Literal",
+   "habilidad": "Localizar información",
    "pagina": 12,
    "capitulo": "Joselote y Cocoliso",
    "cita": "–Once –respondió Efraín–. Los cumplí en noviembre."
@@ -104,7 +104,7 @@
     "Panadero.",
     "Cantante."
    ],
-   "habilidad": "Literal",
+   "habilidad": "Localizar información",
    "pagina": 16,
    "capitulo": "Compañeros de aventura",
    "cita": "Cuando grande quiero zer torero"
@@ -117,7 +117,7 @@
     "En una tienda de ropa.",
     "En un negocio de quesos."
    ],
-   "habilidad": "Literal",
+   "habilidad": "Localizar información",
    "pagina": 23,
    "capitulo": "Buscando a Segundo",
    "cita": "trabajaba en una gran panadería de Santiago"
@@ -130,7 +130,7 @@
     "Una locomotora de juguete.",
     "Una brújula antigua."
    ],
-   "habilidad": "Literal",
+   "habilidad": "Localizar información",
    "pagina": 28,
    "capitulo": "De vuelta al colegio",
    "cita": "Rayén encontró un vestido de fiesta y collares de colores."
@@ -143,7 +143,7 @@
     "Gran alegría por salir de su casa.",
     "Mucha rabia con su tío Abelardo."
    ],
-   "habilidad": "Inferencial",
+   "habilidad": "Interpretar",
    "pagina": 3,
    "capitulo": "Primer día de vacaciones",
    "cita": "¡Pero, papá, si todavía está oscuro!"
@@ -156,7 +156,7 @@
     "Porque sabía que allí había un fantasma.",
     "Porque sus padres lo obligaron a hacerlo."
    ],
-   "habilidad": "Inferencial",
+   "habilidad": "Interpretar",
    "pagina": 4,
    "capitulo": "Primer día de vacaciones",
    "cita": "Siempre le habían atraído los lugares llenos de cosas viejas."
@@ -169,7 +169,7 @@
     "Porque le enseñó el nombre del Sopita.",
     "Porque le advirtió que no volviera a bajar."
    ],
-   "habilidad": "Inferencial",
+   "habilidad": "Interpretar",
    "pagina": 7,
    "capitulo": "El subterráneo",
    "cita": "La llave está junto al reloj"
@@ -182,7 +182,7 @@
     "Porque su tío le prohibió la entrada.",
     "Porque había perdido la llave."
    ],
-   "habilidad": "Inferencial",
+   "habilidad": "Interpretar",
    "pagina": 10,
    "capitulo": "El Sopita",
    "cita": "no se atrevía a volver solo por ningún motivo"
@@ -195,7 +195,7 @@
     "Porque era familiar de los comerciantes.",
     "Porque había llegado hacía pocos días."
    ],
-   "habilidad": "Inferencial",
+   "habilidad": "Interpretar",
    "pagina": 10,
    "capitulo": "El Sopita",
    "cita": "Llevo muchos años trabajando aquí, conozco cada rincón"
@@ -208,7 +208,7 @@
     "Porque su tío le dijo que el gato había muerto.",
     "Porque el gato le habló con voz de niña."
    ],
-   "habilidad": "Inferencial",
+   "habilidad": "Interpretar",
    "pagina": 11,
    "capitulo": "El Sopita",
    "cita": "Hasta hay perros y gatos fantasmas"
@@ -221,7 +221,7 @@
     "Que trabajaban vendiendo diarios.",
     "Que estaban de vacaciones en el río."
    ],
-   "habilidad": "Inferencial",
+   "habilidad": "Interpretar",
    "pagina": 13,
    "capitulo": "Joselote y Cocoliso",
    "cita": "Pero nos tapamo con alguna frazá, con diarios"
@@ -234,7 +234,7 @@
     "Porque los dos jugaban a las escondidas.",
     "Porque el tío Abelardo se lo había ordenado."
    ],
-   "habilidad": "Inferencial",
+   "habilidad": "Interpretar",
    "pagina": 13,
    "capitulo": "Joselote y Cocoliso",
    "cita": "Él siempre anda detrás mío, como si yo fuera su papá."
@@ -247,7 +247,7 @@
     "Porque podrían comerse las frutas del local.",
     "Porque su tío le traería un regalo del viaje."
    ],
-   "habilidad": "Inferencial",
+   "habilidad": "Interpretar",
    "pagina": 17,
    "capitulo": "La niña fantasma",
    "cita": "Así podrían visitar el subterráneo sin que nadie los molestara."
@@ -260,7 +260,7 @@
     "Porque escucharon llegar al tío Abelardo.",
     "Porque un gato saltó sobre ellos."
    ],
-   "habilidad": "Inferencial",
+   "habilidad": "Interpretar",
    "pagina": 18,
    "capitulo": "La niña fantasma",
    "cita": "en el espejo comenzó a aparecer la imagen de un esqueleto horrible"
@@ -273,7 +273,7 @@
     "Para practicar antes de un concierto.",
     "Para despertar a los gatos fantasmas."
    ],
-   "habilidad": "Inferencial",
+   "habilidad": "Interpretar",
    "pagina": 19,
    "capitulo": "La niña fantasma",
    "cita": "Yo canto para que no me tengan miedo"
@@ -286,7 +286,7 @@
     "Porque en realidad no se llamaba Segundo.",
     "Porque había llegado hacía poco desde España."
    ],
-   "habilidad": "Inferencial",
+   "habilidad": "Interpretar",
    "pagina": 21,
    "capitulo": "Buscando a Segundo",
    "cita": "Yo me crié en el norte y esa foto parece del sur, poh."
@@ -299,7 +299,7 @@
     "Porque el tío Abelardo les contó el secreto.",
     "Porque la señora Eliana lo conocía de joven."
    ],
-   "habilidad": "Inferencial",
+   "habilidad": "Interpretar",
    "pagina": 23,
    "capitulo": "Buscando a Segundo",
    "cita": "esa foto es de mi familia, y ahí estoy yo junto a la Jacinta"
@@ -312,7 +312,7 @@
     "Porque el tío Abelardo se lo había pedido.",
     "Porque después iría a una fiesta en La Vega."
    ],
-   "habilidad": "Inferencial",
+   "habilidad": "Interpretar",
    "pagina": 25,
    "capitulo": "La liberación",
    "cita": "¡Si voy a encontrarme con mi hermana"
@@ -325,7 +325,7 @@
     "Porque encontró la llave de la puerta.",
     "Porque el tío Abelardo vendió el local."
    ],
-   "habilidad": "Inferencial",
+   "habilidad": "Interpretar",
    "pagina": 27,
    "capitulo": "La liberación",
    "cita": "Creo que ahora me podré ir, querido Segundo"
@@ -338,7 +338,7 @@
     "Fue malo, porque nunca hay que pedir ayuda.",
     "Fue malo, porque sus amigos no lo ayudaron."
    ],
-   "habilidad": "Opinión",
+   "habilidad": "Reflexionar",
    "pagina": 14,
    "capitulo": "Compañeros de aventura",
    "cita": "no me atrevo a volver solo a ese lugar"
@@ -351,7 +351,7 @@
     "Es egoísta, porque solo quería ganar más dinero.",
     "Es exagerado, porque a nadie le importaba Jacinta."
    ],
-   "habilidad": "Opinión",
+   "habilidad": "Reflexionar",
    "pagina": 22,
    "capitulo": "Buscando a Segundo",
    "cita": "Pero Joselote no quería darse por vencido"
@@ -364,7 +364,7 @@
     "Valentía, porque enfrentó solo al fantasma.",
     "Paciencia, porque esperó un año para pagarles."
    ],
-   "habilidad": "Opinión",
+   "habilidad": "Reflexionar",
    "pagina": 28,
    "capitulo": "De vuelta al colegio",
    "cita": "como había prometido les pagó por lo que habían hecho"
@@ -377,7 +377,7 @@
     "El dinero, porque sirve para viajar más lejos.",
     "El colegio, porque es mejor no tener vacaciones."
    ],
-   "habilidad": "Opinión",
+   "habilidad": "Reflexionar",
    "pagina": 29,
    "capitulo": "De vuelta al colegio",
    "cita": "Hay mucha gente que no tiene ninguna posibilidad de salir a descansar en verano."
@@ -390,7 +390,7 @@
     "Que la belleza es más importante que la amistad.",
     "Que solo debemos confiar en lo que dice un espejo."
    ],
-   "habilidad": "Opinión",
+   "habilidad": "Reflexionar",
    "pagina": 18,
    "capitulo": "La niña fantasma",
    "cita": "cuando la gente me mira un rato, me empiezo a poner bonita"

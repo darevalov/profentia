@@ -1,20 +1,20 @@
 """Uso: streamlit run app.py"""
-import copy, io, json, os, uuid
+import copy, io, json, os, re, shutil, unicodedata, uuid
 from datetime import datetime
 from pathlib import Path
 
 import streamlit as st
 from pypdf import PdfReader
 
-from document_builder import generar
+from document_builder import HABILIDADES, generar
 
 DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 BIBLIOTECA = Path(os.environ.get("BIBLIOTECA") or Path(__file__).with_name("biblioteca"))
 PRUEBAS = Path(os.environ.get("PRUEBAS") or Path(__file__).with_name("pruebas"))
+CARPETA = PRUEBAS / "lenguaje" / "lecturas_complementarias"  # cada prueba en su propia subcarpeta
 NUEVO = "Subir un libro nuevo…"
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 NIVELES = [f"{n}° Básicos" for n in range(1, 9)]
-HABILIDADES = ["Literal", "Inferencial", "Opinión"]
 ss = st.session_state
 
 
@@ -27,7 +27,7 @@ def proponer(alternativas, desarrollo):
     """Preguntas de una prueba nueva. Aquí entrará la IA; por ahora van en blanco."""
     respaldo = dict(pagina=None, capitulo="", cita="")
     return dict(
-        preguntas=[dict(enunciado="", correcta="", distractores=["", "", ""], habilidad="Literal", **respaldo)
+        preguntas=[dict(enunciado="", correcta="", distractores=["", "", ""], habilidad=HABILIDADES[0], **respaldo)
                    for _ in range(alternativas)],
         desarrollo=[dict(contexto="", pregunta="", inicios=["Opino que:", "La enseñanza que me deja es:"],
                          rubrica=["Expresa una opinión clara, la justifica con hechos de la historia y extrae una enseñanza.",
@@ -39,32 +39,33 @@ def proponer(alternativas, desarrollo):
 
 # ---------- archivos ----------
 
-def archivo_datos(nombre):
-    return PRUEBAS / "datos" / f"{nombre}.json"
+def archivo(nombre, final):
+    return CARPETA / nombre / f"{nombre}{final}"
 
 
 def nombre_nuevo(libro):
-    base = nombre = f"{libro} - {datetime.now():%Y-%m-%d %H-%M}"
+    sin_tildes = unicodedata.normalize("NFKD", libro).encode("ascii", "ignore").decode().lower()
+    base = nombre = f"{re.sub('[^a-z0-9]+', '_', sin_tildes).strip('_')}_{datetime.now():%Y%m%d-%H-%M}"
     n = 1
-    while archivo_datos(nombre).exists():
+    while (CARPETA / nombre).exists():
         n += 1
-        nombre = f"{base} ({n})"
+        nombre = f"{base}-{n}"
     return nombre
 
 
 def escribir_datos(datos):
-    ruta = archivo_datos(ss.nombre)
+    ruta = archivo(ss.nombre, ".json")
     ruta.parent.mkdir(parents=True, exist_ok=True)
     ruta.write_text(json.dumps(dict(libro_pdf=ss.libro, datos=datos), ensure_ascii=False, indent=1))
 
 
 def guardar_borrador(datos):
     """Guarda cada cambio. Una prueba terminada no se toca: los cambios van a una prueba nueva."""
-    ruta = archivo_datos(ss.nombre)
+    ruta = archivo(ss.nombre, ".json")
     guardado = json.loads(ruta.read_text())["datos"] if ruta.exists() else ss.original
     if datos == guardado:
         return
-    if (PRUEBAS / f"{ss.nombre}.docx").exists():
+    if archivo(ss.nombre, ".docx").exists():
         ss.nombre = nombre_nuevo(ss.libro)
     escribir_datos(datos)
 
@@ -142,22 +143,26 @@ def inicio():
 
     st.subheader("Pruebas anteriores de este libro")
     anteriores = []
-    for ruta in sorted(PRUEBAS.glob("datos/*.json"), key=lambda r: r.stat().st_mtime, reverse=True):
+    for ruta in sorted(CARPETA.glob("*/*.json"), key=lambda r: r.stat().st_mtime, reverse=True):
         guardado = json.loads(ruta.read_text())
         if guardado["libro_pdf"] == ss.libro:
             anteriores.append((ruta.stem, guardado["datos"]))
     if not anteriores:
         st.write("Todavía no hay pruebas de este libro.")
     for nombre, datos in anteriores:
-        prueba, pauta = PRUEBAS / f"{nombre}.docx", PRUEBAS / f"{nombre} - pauta.docx"
+        prueba, pauta = archivo(nombre, ".docx"), archivo(nombre, "_pauta.docx")
         with st.container(border=True):
-            st.write(f"**{nombre}**" + ("" if prueba.exists() else " · borrador sin terminar"))
+            st.write(f"**{ss.libro} · {nombre.split('_')[-1]}**" + ("" if prueba.exists() else " · borrador sin terminar"))
             columnas = st.columns(3)
             columnas[0].button("Abrir y editar", key=f"abrir-{nombre}", on_click=abrir, args=(nombre, datos))
             if prueba.exists():
                 for columna, ruta, etiqueta in [(columnas[1], prueba, "Prueba"), (columnas[2], pauta, "Pauta")]:
                     columna.download_button(etiqueta, ruta.read_bytes(), ruta.name, DOCX,
                                             key=f"{etiqueta}-{nombre}", on_click="ignore")
+            else:  # solo los borradores se pueden eliminar
+                with columnas[1].popover("Eliminar"):
+                    st.write("El borrador se borra para siempre.")
+                    st.button("Sí, eliminar", key=f"eliminar-{nombre}", on_click=shutil.rmtree, args=(CARPETA / nombre,))
 
 
 PASOS = {
@@ -251,7 +256,8 @@ def revisar_prueba():
     editar(datos, ss.original, ss.sesion)
     guardar_borrador(datos)
 
-    if st.button("Guardar prueba", type="primary"):
+    # una prueba terminada sin cambios no se vuelve a generar: puede ser un documento importado
+    if st.button("Guardar prueba", type="primary") and not archivo(ss.nombre, ".docx").exists():
         faltan = incompletas(datos)
         if faltan or not datos["libro"].strip() or not datos["objetivo_opinion"].strip():
             st.error("Falta completar: " + (", ".join(f"pregunta {n}" for n in faltan) or "los datos de la prueba"))
@@ -262,13 +268,13 @@ def revisar_prueba():
                 st.error(f"No se pudo preparar la prueba:\n\n{e}".replace("\n", "  \n"))
             else:
                 escribir_datos(datos)
-                (PRUEBAS / f"{ss.nombre}.docx").write_bytes(prueba)
-                (PRUEBAS / f"{ss.nombre} - pauta.docx").write_bytes(pauta)
+                archivo(ss.nombre, ".docx").write_bytes(prueba)
+                archivo(ss.nombre, "_pauta.docx").write_bytes(pauta)
 
-    if (PRUEBAS / f"{ss.nombre}.docx").exists():
+    if archivo(ss.nombre, ".docx").exists():
         st.success(f"Prueba guardada: {ss.nombre}")
-        for sufijo, etiqueta in [("", "Descargar prueba"), (" - pauta", "Descargar pauta")]:
-            ruta = PRUEBAS / f"{ss.nombre}{sufijo}.docx"
+        for sufijo, etiqueta in [(".docx", "Descargar prueba"), ("_pauta.docx", "Descargar pauta")]:
+            ruta = archivo(ss.nombre, sufijo)
             st.download_button(etiqueta, ruta.read_bytes(), ruta.name, DOCX, on_click="ignore")
 
 

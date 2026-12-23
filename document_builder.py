@@ -8,6 +8,8 @@ from docx.shared import Inches, Pt
 from docxtpl import DocxTemplate
 from pypdf import PdfReader
 
+# habilidades de lectura del currículum chileno; la prueba las presenta en este orden
+HABILIDADES = ["Localizar información", "Interpretar", "Relacionar", "Reflexionar"]
 LINEA = 12.65  # pt, Arial 11 a interlineado simple
 # shortcut: alto estimado por cantidad de caracteres, medir con la fuente real si las hojas quedan mal repartidas
 PRIMERA_HOJA, OTRAS_HOJAS, SUBTOTAL = 322, 644, 15
@@ -98,6 +100,7 @@ def generar(datos, paginas):
     datos = copy.deepcopy(datos)
     revisar(datos, paginas)
     preguntas = datos["preguntas"]
+    preguntas.sort(key=lambda p: HABILIDADES.index(p["habilidad"]))  # estable: respeta el orden dentro de cada una
     repartir(preguntas, random.Random(datos.get("semilla", datos["libro"])))  # sin semilla: pruebas anteriores
     total = len(preguntas) + 6 * len(datos["desarrollo"])
     mitad = math.ceil(len(preguntas) / 2)
