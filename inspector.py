@@ -5,7 +5,7 @@ import docx
 from pypdf import PdfReader
 from streamlit.testing.v1 import AppTest
 
-pdf = Path("biblioteca/Efraín en la Vega.pdf").read_bytes()
+pdf = Path("biblioteca/lenguaje/lecturas_complementarias/efrain_en_la_vega/efrain_en_la_vega.pdf").read_bytes()
 os.environ["BIBLIOTECA"] = biblioteca = tempfile.mkdtemp()
 os.environ["PRUEBAS"] = pruebas = tempfile.mkdtemp()
 
@@ -35,10 +35,10 @@ def terminadas():
 
 
 # biblioteca: un libro dañado o con nombre repetido no entra ni reemplaza
-assert subir("Libro.pdf", pdf).selectbox[0].value == "Libro.pdf"
+assert subir("Libro.pdf", pdf).selectbox[0].value == "Libro"
 assert "No se pudo leer" in subir("roto.pdf", b"nada").error[0].value
 assert "Ya hay otro libro" in subir("Libro.pdf", pdf + b"\n").error[0].value
-assert os.listdir(biblioteca) == ["Libro.pdf"]
+assert sorted(r.name for r in Path(biblioteca).rglob("*.*")) == ["libro.pdf", "libro_preguntas.json"]
 
 # prueba nueva: los datos se piden uno a uno
 at = abrir()
@@ -120,7 +120,7 @@ assert len(semillas()) == 3 and len(set(semillas())) == 2
 from document_builder import HABILIDADES, generar
 
 datos = json.loads(Path("examples/efrain_en_la_vega.json").read_text())
-paginas = [p.extract_text() for p in PdfReader("biblioteca/Efraín en la Vega.pdf").pages]
+paginas = [p.extract_text() for p in PdfReader("biblioteca/lenguaje/lecturas_complementarias/efrain_en_la_vega/efrain_en_la_vega.pdf").pages]
 
 
 def clave(semilla):
@@ -145,3 +145,35 @@ pulsar(at, "Sí, eliminar")
 assert len(semillas()) == 2 and len(terminadas()) == 4
 assert not [b for b in at.button if b.label == "Sí, eliminar"]
 print("ok eliminar")
+
+# banco: al elegir se rellenan los campos y esa pregunta no se ofrece de nuevo
+ruta_banco = next(Path(biblioteca).rglob("*_preguntas.json"))
+ruta_banco.write_text(json.dumps(dict(titulo="Libro", preguntas=[
+    dict(id=f"q{n}", habilidad="Localizar información", enunciado=f"¿Banco {n}?", correcta="sí",
+         distractores=["a", "b", "c"], pagina=3, capitulo="Uno", cita="") for n in (1, 2)])))
+antes = ruta_banco.read_bytes()
+subir("Libro.pdf", pdf)
+assert ruta_banco.read_bytes() == antes  # volver a subir el libro no borra su banco
+
+at = abrir()
+pulsar(at, "Crear una prueba nueva")
+for _ in range(4):
+    pulsar(at, "Siguiente")
+pulsar(at, "Crear las preguntas")
+del_banco = lambda at: por_etiqueta(at.selectbox, "Pregunta del banco")
+del_banco(at)[0].set_value("q1").run()
+assert por_etiqueta(at.text_input, "Pregunta")[0].value == "¿Banco 1?"
+assert por_etiqueta(at.text_input, "Alternativa incorrecta 3")[0].value == "c"
+assert por_etiqueta(at.number_input, "Página del PDF")[0].value == 3
+assert del_banco(at)[0].value == "q1" and "¿Banco 1?" not in del_banco(at)[1].options
+del_banco(at)[1].set_value("q2").run()
+del_banco(at)[0].set_value(None).run()  # escribir una propia libera la del banco
+assert "¿Banco 1?" in del_banco(at)[2].options and del_banco(at)[1].value == "q2"
+assert por_etiqueta(at.text_input, "Pregunta")[0].value == ""  # no queda repetida
+del_banco(at)[0].set_value("q1").run()
+
+borrador = abrir()
+pulsar(borrador, "Abrir y editar")
+assert not borrador.exception and not borrador.warning, (borrador.exception, borrador.warning)
+assert [s.value for s in del_banco(borrador)[:3]] == ["q1", "q2", None]
+print("ok banco")

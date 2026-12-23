@@ -12,6 +12,7 @@ DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 BIBLIOTECA = Path(os.environ.get("BIBLIOTECA") or Path(__file__).with_name("biblioteca"))
 PRUEBAS = Path(os.environ.get("PRUEBAS") or Path(__file__).with_name("pruebas"))
 CARPETA = PRUEBAS / "lenguaje" / "lecturas_complementarias"  # cada prueba en su propia subcarpeta
+LIBROS = BIBLIOTECA / "lenguaje" / "lecturas_complementarias"  # cada libro con su banco en su carpeta
 NUEVO = "Subir un libro nuevo…"
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 NIVELES = [f"{n}° Básicos" for n in range(1, 9)]
@@ -43,9 +44,27 @@ def archivo(nombre, final):
     return CARPETA / nombre / f"{nombre}{final}"
 
 
+def slug(texto):
+    sin_tildes = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode().lower()
+    return re.sub("[^a-z0-9]+", "_", sin_tildes).strip("_")
+
+
+def archivo_libro(libro, final):
+    return LIBROS / slug(libro) / f"{slug(libro)}{final}"
+
+
+def libros():
+    """Títulos de la biblioteca; el título (con tildes) está en el banco de cada libro."""
+    return sorted(json.loads(r.read_text())["titulo"] for r in LIBROS.glob("*/*_preguntas.json"))
+
+
+def banco(libro):
+    ruta = archivo_libro(libro, "_preguntas.json")
+    return {q["id"]: q for q in json.loads(ruta.read_text())["preguntas"]}
+
+
 def nombre_nuevo(libro):
-    sin_tildes = unicodedata.normalize("NFKD", libro).encode("ascii", "ignore").decode().lower()
-    base = nombre = f"{re.sub('[^a-z0-9]+', '_', sin_tildes).strip('_')}_{datetime.now():%Y%m%d-%H-%M}"
+    base = nombre = f"{slug(libro)}_{datetime.now():%Y%m%d-%H-%M}"
     n = 1
     while (CARPETA / nombre).exists():
         n += 1
@@ -75,7 +94,8 @@ def guardar_libro():
     subido = ss.subida
     if not subido:
         return
-    pdf, destino = subido.getvalue(), BIBLIOTECA / Path(subido.name).with_suffix(".pdf").name
+    pdf, titulo = subido.getvalue(), Path(subido.name).stem
+    destino = archivo_libro(titulo, ".pdf")
     try:
         if not any(t.strip() for t in leer(pdf)):
             ss.aviso = "El PDF no tiene texto seleccionable, no se guardó."
@@ -84,11 +104,14 @@ def guardar_libro():
         ss.aviso = f"No se pudo leer el PDF: {e}"
         return
     if destino.exists() and destino.read_bytes() != pdf:
-        ss.aviso = f"Ya hay otro libro llamado «{destino.stem}». Cambia el nombre del archivo."
+        ss.aviso = f"Ya hay otro libro llamado «{titulo}». Cambia el nombre del archivo."
         return
-    BIBLIOTECA.mkdir(exist_ok=True)
+    destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_bytes(pdf)
-    ss.libro_sel = destino.name
+    ruta = archivo_libro(titulo, "_preguntas.json")
+    if not ruta.exists():  # nunca reemplaza un banco ya escrito
+        ruta.write_text(json.dumps(dict(titulo=titulo, preguntas=[]), ensure_ascii=False, indent=1))
+    ss.libro_sel = json.loads(ruta.read_text())["titulo"]
 
 
 # ---------- navegación ----------
@@ -127,18 +150,18 @@ def crear():
 # ---------- pantallas ----------
 
 def inicio():
-    libros = sorted(f.name for f in BIBLIOTECA.glob("*.pdf"))
-    opciones = [*libros, NUEVO]
+    titulos = libros()
+    opciones = [*titulos, NUEVO]
     if "libro_sel" not in ss:
-        previo = f"{ss.get('libro')}.pdf"
-        ss.libro_sel = previo if previo in libros else opciones[0]
-    elegido = st.selectbox("Libro", opciones, key="libro_sel", format_func=lambda n: n.removesuffix(".pdf"))
+        previo = ss.get("libro")
+        ss.libro_sel = previo if previo in titulos else opciones[0]
+    elegido = st.selectbox("Libro", opciones, key="libro_sel")
     if elegido == NUEVO:
         st.file_uploader("Libro nuevo (PDF con texto seleccionable)", type="pdf", key="subida", on_change=guardar_libro)
         if aviso := ss.pop("aviso", None):
             st.error(aviso)
         return
-    ss.libro = elegido.removesuffix(".pdf")
+    ss.libro = elegido
     st.button("Crear una prueba nueva", type="primary", on_click=empezar)
 
     st.subheader("Pruebas anteriores de este libro")
@@ -192,17 +215,33 @@ def preguntar(paso):
         siguiente.button("Crear las preguntas", type="primary", on_click=crear)
 
 
-def campo(objeto, clave, etiqueta, key, widget=st.text_input):
-    objeto[clave] = widget(etiqueta, objeto[clave], key=key)
+def campo(objeto, clave, etiqueta, key, widget=st.text_input, **opciones):
+    ss.setdefault(key, objeto[clave])
+    objeto[clave] = widget(etiqueta, key=key, **opciones)
 
 
 def lista(objeto, clave, etiqueta, opciones, key):
-    objeto[clave] = st.selectbox(etiqueta, opciones, opciones.index(objeto[clave]), key=key)
+    campo(objeto, clave, etiqueta, key, st.selectbox, options=opciones)
+
+
+def usar(key, preguntas):
+    """Copia en los campos la pregunta del banco recién elegida."""
+    q = preguntas.get(ss[f"{key}-banco"])
+    # al soltar una del banco sin reescribirla se vacían los campos: si no, quedaría repetida al elegirla en otro número
+    if not q and ss[f"{key}-enunciado"] in {p["enunciado"] for p in preguntas.values()}:
+        for campo_ in ["enunciado", "correcta", "capitulo", "cita", "d0", "d1", "d2"]:
+            ss[f"{key}-{campo_}"] = ""
+        ss[f"{key}-pagina"] = None
+    if q:
+        for campo_ in ["enunciado", "correcta", "habilidad", "pagina", "capitulo", "cita"]:
+            ss[f"{key}-{campo_}"] = q[campo_]
+        for i, texto in enumerate(q["distractores"]):
+            ss[f"{key}-d{i}"] = texto
 
 
 def respaldo(p, key):
     st.caption("Respaldo en el libro (opcional, aparece en la pauta)")
-    p["pagina"] = st.number_input("Página del PDF", min_value=1, value=p["pagina"], key=f"{key}-pagina")
+    campo(p, "pagina", "Página del PDF", f"{key}-pagina", st.number_input, min_value=1, value=None)
     campo(p, "capitulo", "Capítulo", f"{key}-capitulo")
     campo(p, "cita", "Cita textual del libro", f"{key}-cita", st.text_area)
 
@@ -218,14 +257,27 @@ def editar(datos, original, k):
 
     # los títulos usan el texto original: si cambiaran al escribir, el cuadro se cerraría
     st.subheader("Alternativas")
+    preguntas = banco(ss.libro)
+    # las ya elegidas en cualquier número de la prueba no se vuelven a ofrecer
+    usadas = {ss.get(f"{k}-p{n}-banco", p.get("banco")) for n, p in enumerate(original["preguntas"], 1)}
     for n, (p, antes) in enumerate(zip(datos["preguntas"], original["preguntas"]), 1):
         key = f"{k}-p{n}"
         with st.expander(f"{n}. {antes['enunciado'] or 'Pregunta sin escribir'}"):
+            lista(p, "habilidad", "Habilidad", HABILIDADES, f"{key}-habilidad")
+            if preguntas:
+                actual = ss.get(f"{key}-banco", p.get("banco"))
+                actual = ss[f"{key}-banco"] = actual if actual in preguntas else None
+                libres = [i for i, q in preguntas.items() if q["habilidad"] == p["habilidad"] and i not in usadas]
+                elegida = st.selectbox(
+                    "Pregunta del banco", [None, *([actual] if actual else []), *(i for i in libres if i != actual)],
+                    key=f"{key}-banco", on_change=usar, args=(key, preguntas),
+                    format_func=lambda i: preguntas[i]["enunciado"] if i else "Escribir una propia")
+                if elegida or "banco" in p:
+                    p["banco"] = elegida
             campo(p, "enunciado", "Pregunta", f"{key}-enunciado")
             campo(p, "correcta", "Respuesta correcta", f"{key}-correcta")
             for i in range(3):
                 campo(p["distractores"], i, f"Alternativa incorrecta {i + 1}", f"{key}-d{i}")
-            lista(p, "habilidad", "Habilidad", HABILIDADES, f"{key}-habilidad")
             respaldo(p, key)
     st.subheader("Desarrollo")
     for n, (p, antes) in enumerate(zip(datos["desarrollo"], original["desarrollo"]), len(datos["preguntas"]) + 1):
@@ -243,7 +295,7 @@ def editar(datos, original, k):
 
 def incompletas(datos):
     """Números de las preguntas a las que les falta algún texto obligatorio."""
-    opcionales = {"pagina", "capitulo", "cita"}
+    opcionales = {"pagina", "capitulo", "cita", "banco"}
     vacio = lambda v: any(map(vacio, v)) if isinstance(v, list) else not str(v).strip()
     return [n for n, p in enumerate(datos["preguntas"] + datos["desarrollo"], 1)
             if any(vacio(v) for c, v in p.items() if c not in opcionales)]
@@ -263,7 +315,7 @@ def revisar_prueba():
             st.error("Falta completar: " + (", ".join(f"pregunta {n}" for n in faltan) or "los datos de la prueba"))
         else:
             try:
-                prueba, pauta = generar(datos, leer((BIBLIOTECA / f"{ss.libro}.pdf").read_bytes()))
+                prueba, pauta = generar(datos, leer(archivo_libro(ss.libro, ".pdf").read_bytes()))
             except ValueError as e:
                 st.error(f"No se pudo preparar la prueba:\n\n{e}".replace("\n", "  \n"))
             else:
