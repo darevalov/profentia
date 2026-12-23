@@ -1,0 +1,435 @@
+{
+ "mes": "octubre",
+ "libro": "Efraín en La Vega",
+ "nivel": "3° Básicos",
+ "curso": "3°",
+ "objetivo_opinion": "Formular opiniones reflexivas a partir de la lectura del texto “Efraín en La Vega”.",
+ "preguntas": [
+  {
+   "enunciado": "¿En qué mes comenzó Efraín a ir a La Vega?",
+   "correcta": "En enero.",
+   "distractores": [
+    "En marzo.",
+    "En julio.",
+    "En diciembre."
+   ],
+   "habilidad": "Literal",
+   "pagina": 3,
+   "capitulo": "Primer día de vacaciones",
+   "cita": "El primer lunes de enero, Efraín fue despertado por su padre."
+  },
+  {
+   "enunciado": "¿Qué le pasó el tío Abelardo a Efraín para bajar al subterráneo?",
+   "correcta": "Una linterna.",
+   "distractores": [
+    "Una escoba.",
+    "Una vela.",
+    "Una cuerda."
+   ],
+   "habilidad": "Literal",
+   "pagina": 6,
+   "capitulo": "El subterráneo",
+   "cita": "Su tío se acercó y pasandole una linterna le dijo"
+  },
+  {
+   "enunciado": "¿Dónde encontró Efraín la llave de la caja?",
+   "correcta": "En la cadena de un viejo reloj.",
+   "distractores": [
+    "Dentro de un baúl con ropa.",
+    "En el bolsillo de un maniquí.",
+    "Debajo de un viejo sofá."
+   ],
+   "habilidad": "Literal",
+   "pagina": 8,
+   "capitulo": "El canto misterioso",
+   "cita": "un viejo reloj con una cadena que en su extremo tenía una pequeña llave plateada"
+  },
+  {
+   "enunciado": "¿Qué había dentro de la caja que abrió Efraín?",
+   "correcta": "Fotos, dibujos y poesías.",
+   "distractores": [
+    "Monedas y billetes antiguos.",
+    "Collares y anillos de plata.",
+    "Cartas y mapas de un tesoro."
+   ],
+   "habilidad": "Literal",
+   "pagina": 9,
+   "capitulo": "El canto misterioso",
+   "cita": "encontró numerosas fotos y dibujos, algunos acompañados de poesías"
+  },
+  {
+   "enunciado": "¿Qué escuchó Efraín detrás de los muros del subterráneo?",
+   "correcta": "La voz de una niña cantando.",
+   "distractores": [
+    "El maullido de un gato gordo.",
+    "Los pasos de un hombre viejo.",
+    "El llanto de una guagua."
+   ],
+   "habilidad": "Literal",
+   "pagina": 9,
+   "capitulo": "El canto misterioso",
+   "cita": "comenzó a escuchar la voz de una niña cantando"
+  },
+  {
+   "enunciado": "¿En qué paseó Efraín por La Vega junto al Sopita?",
+   "correcta": "Sobre un carretón.",
+   "distractores": [
+    "En una bicicleta.",
+    "En un camión.",
+    "Sobre un caballo."
+   ],
+   "habilidad": "Literal",
+   "pagina": 11,
+   "capitulo": "El Sopita",
+   "cita": "Efraín se instaló cómodamente sobre el carretón"
+  },
+  {
+   "enunciado": "¿Cuántos años tenía Efraín?",
+   "correcta": "Once años.",
+   "distractores": [
+    "Ocho años.",
+    "Nueve años.",
+    "Quince años."
+   ],
+   "habilidad": "Literal",
+   "pagina": 12,
+   "capitulo": "Joselote y Cocoliso",
+   "cita": "–Once –respondió Efraín–. Los cumplí en noviembre."
+  },
+  {
+   "enunciado": "¿Qué quería ser Ramoncito cuando grande?",
+   "correcta": "Torero.",
+   "distractores": [
+    "Carnicero.",
+    "Panadero.",
+    "Cantante."
+   ],
+   "habilidad": "Literal",
+   "pagina": 16,
+   "capitulo": "Compañeros de aventura",
+   "cita": "Cuando grande quiero zer torero"
+  },
+  {
+   "enunciado": "¿Dónde trabajaba Segundo cuando era joven?",
+   "correcta": "En una panadería.",
+   "distractores": [
+    "En una carnicería.",
+    "En una tienda de ropa.",
+    "En un negocio de quesos."
+   ],
+   "habilidad": "Literal",
+   "pagina": 23,
+   "capitulo": "Buscando a Segundo",
+   "cita": "trabajaba en una gran panadería de Santiago"
+  },
+  {
+   "enunciado": "¿Qué se llevó Rayén como recuerdo del subterráneo?",
+   "correcta": "Un vestido de fiesta y collares.",
+   "distractores": [
+    "Un álbum lleno de estampillas.",
+    "Una locomotora de juguete.",
+    "Una brújula antigua."
+   ],
+   "habilidad": "Literal",
+   "pagina": 28,
+   "capitulo": "De vuelta al colegio",
+   "cita": "Rayén encontró un vestido de fiesta y collares de colores."
+  },
+  {
+   "enunciado": "¿Qué sintió Efraín cuando su padre lo despertó el primer día?",
+   "correcta": "Pocas ganas de levantarse tan temprano.",
+   "distractores": [
+    "Mucho miedo de caminar en la oscuridad.",
+    "Gran alegría por salir de su casa.",
+    "Mucha rabia con su tío Abelardo."
+   ],
+   "habilidad": "Inferencial",
+   "pagina": 3,
+   "capitulo": "Primer día de vacaciones",
+   "cita": "¡Pero, papá, si todavía está oscuro!"
+  },
+  {
+   "enunciado": "¿Por qué Efraín aceptó de inmediato ordenar el subterráneo?",
+   "correcta": "Porque le atraían los lugares con cosas viejas.",
+   "distractores": [
+    "Porque quería alejarse de su tío Abelardo.",
+    "Porque sabía que allí había un fantasma.",
+    "Porque sus padres lo obligaron a hacerlo."
+   ],
+   "habilidad": "Inferencial",
+   "pagina": 4,
+   "capitulo": "Primer día de vacaciones",
+   "cita": "Siempre le habían atraído los lugares llenos de cosas viejas."
+  },
+  {
+   "enunciado": "¿Por qué fue importante el sueño que Efraín tuvo en el sofá?",
+   "correcta": "Porque le dio una pista para abrir la caja.",
+   "distractores": [
+    "Porque le mostró la salida del subterráneo.",
+    "Porque le enseñó el nombre del Sopita.",
+    "Porque le advirtió que no volviera a bajar."
+   ],
+   "habilidad": "Inferencial",
+   "pagina": 7,
+   "capitulo": "El subterráneo",
+   "cita": "La llave está junto al reloj"
+  },
+  {
+   "enunciado": "¿Por qué Efraín pasó semanas sin volver al subterráneo?",
+   "correcta": "Porque le daba miedo volver solo.",
+   "distractores": [
+    "Porque ya había terminado de ordenar.",
+    "Porque su tío le prohibió la entrada.",
+    "Porque había perdido la llave."
+   ],
+   "habilidad": "Inferencial",
+   "pagina": 10,
+   "capitulo": "El Sopita",
+   "cita": "no se atrevía a volver solo por ningún motivo"
+  },
+  {
+   "enunciado": "¿Por qué el Sopita conocía a tanta gente en La Vega?",
+   "correcta": "Porque llevaba muchos años trabajando ahí.",
+   "distractores": [
+    "Porque era el dueño de todos los locales.",
+    "Porque era familiar de los comerciantes.",
+    "Porque había llegado hacía pocos días."
+   ],
+   "habilidad": "Inferencial",
+   "pagina": 10,
+   "capitulo": "El Sopita",
+   "cita": "Llevo muchos años trabajando aquí, conozco cada rincón"
+  },
+  {
+   "enunciado": "¿Por qué Efraín pensó que el gato del primer día era un fantasma?",
+   "correcta": "Porque el Sopita le habló de gatos fantasmas.",
+   "distractores": [
+    "Porque el gato atravesó un muro frente a él.",
+    "Porque su tío le dijo que el gato había muerto.",
+    "Porque el gato le habló con voz de niña."
+   ],
+   "habilidad": "Inferencial",
+   "pagina": 11,
+   "capitulo": "El Sopita",
+   "cita": "Hasta hay perros y gatos fantasmas"
+  },
+  {
+   "enunciado": "¿Qué se puede concluir de que Joselote y Cocoliso se taparan con diarios?",
+   "correcta": "Que eran pobres y pasaban frío.",
+   "distractores": [
+    "Que les gustaba leer antes de dormir.",
+    "Que trabajaban vendiendo diarios.",
+    "Que estaban de vacaciones en el río."
+   ],
+   "habilidad": "Inferencial",
+   "pagina": 13,
+   "capitulo": "Joselote y Cocoliso",
+   "cita": "Pero nos tapamo con alguna frazá, con diarios"
+  },
+  {
+   "enunciado": "¿Por qué Cocoliso andaba siempre detrás de Joselote?",
+   "correcta": "Porque su hermano lo cuidaba como un papá.",
+   "distractores": [
+    "Porque quería quitarle el dinero que ganaba.",
+    "Porque los dos jugaban a las escondidas.",
+    "Porque el tío Abelardo se lo había ordenado."
+   ],
+   "habilidad": "Inferencial",
+   "pagina": 13,
+   "capitulo": "Joselote y Cocoliso",
+   "cita": "Él siempre anda detrás mío, como si yo fuera su papá."
+  },
+  {
+   "enunciado": "¿Por qué a Efraín le gustó que su tío saliera a buscar limones?",
+   "correcta": "Porque podrían explorar sin que los molestaran.",
+   "distractores": [
+    "Porque así no tendría que ver a sus amigos.",
+    "Porque podrían comerse las frutas del local.",
+    "Porque su tío le traería un regalo del viaje."
+   ],
+   "habilidad": "Inferencial",
+   "pagina": 17,
+   "capitulo": "La niña fantasma",
+   "cita": "Así podrían visitar el subterráneo sin que nadie los molestara."
+  },
+  {
+   "enunciado": "¿Por qué los niños retrocedieron al llegar al fondo del pasillo?",
+   "correcta": "Porque vieron un esqueleto en el espejo.",
+   "distractores": [
+    "Porque se les apagó la linterna.",
+    "Porque escucharon llegar al tío Abelardo.",
+    "Porque un gato saltó sobre ellos."
+   ],
+   "habilidad": "Inferencial",
+   "pagina": 18,
+   "capitulo": "La niña fantasma",
+   "cita": "en el espejo comenzó a aparecer la imagen de un esqueleto horrible"
+  },
+  {
+   "enunciado": "¿Para qué cantaba Jacinta en el subterráneo?",
+   "correcta": "Para que las personas no le tuvieran miedo.",
+   "distractores": [
+    "Para asustar a las personas que bajaban.",
+    "Para practicar antes de un concierto.",
+    "Para despertar a los gatos fantasmas."
+   ],
+   "habilidad": "Inferencial",
+   "pagina": 19,
+   "capitulo": "La niña fantasma",
+   "cita": "Yo canto para que no me tengan miedo"
+  },
+  {
+   "enunciado": "¿Por qué el vendedor de quesos no podía ser el hermano de Jacinta?",
+   "correcta": "Porque se crio en el norte y no tenía hermanas.",
+   "distractores": [
+    "Porque era un niño cuando Jacinta desapareció.",
+    "Porque en realidad no se llamaba Segundo.",
+    "Porque había llegado hacía poco desde España."
+   ],
+   "habilidad": "Inferencial",
+   "pagina": 21,
+   "capitulo": "Buscando a Segundo",
+   "cita": "Yo me crié en el norte y esa foto parece del sur, poh."
+  },
+  {
+   "enunciado": "¿Cómo supieron los niños que el Sopita era Segundo?",
+   "correcta": "Porque él se reconoció en la foto familiar.",
+   "distractores": [
+    "Porque su nombre estaba escrito en la caja.",
+    "Porque el tío Abelardo les contó el secreto.",
+    "Porque la señora Eliana lo conocía de joven."
+   ],
+   "habilidad": "Inferencial",
+   "pagina": 23,
+   "capitulo": "Buscando a Segundo",
+   "cita": "esa foto es de mi familia, y ahí estoy yo junto a la Jacinta"
+  },
+  {
+   "enunciado": "¿Por qué el Sopita se vistió elegante para bajar al subterráneo?",
+   "correcta": "Porque iba a vivir un encuentro muy especial.",
+   "distractores": [
+    "Porque comenzaba un trabajo nuevo ese día.",
+    "Porque el tío Abelardo se lo había pedido.",
+    "Porque después iría a una fiesta en La Vega."
+   ],
+   "habilidad": "Inferencial",
+   "pagina": 25,
+   "capitulo": "La liberación",
+   "cita": "¡Si voy a encontrarme con mi hermana"
+  },
+  {
+   "enunciado": "¿Por qué Jacinta pudo por fin irse del subterráneo?",
+   "correcta": "Porque se reencontró con su hermano.",
+   "distractores": [
+    "Porque los niños rompieron el espejo.",
+    "Porque encontró la llave de la puerta.",
+    "Porque el tío Abelardo vendió el local."
+   ],
+   "habilidad": "Inferencial",
+   "pagina": 27,
+   "capitulo": "La liberación",
+   "cita": "Creo que ahora me podré ir, querido Segundo"
+  },
+  {
+   "enunciado": "¿Qué opinas de que Efraín pidiera ayuda para volver al subterráneo?",
+   "correcta": "Fue bueno, porque juntos vencieron el miedo.",
+   "distractores": [
+    "Fue bueno, porque así él no tuvo que trabajar.",
+    "Fue malo, porque nunca hay que pedir ayuda.",
+    "Fue malo, porque sus amigos no lo ayudaron."
+   ],
+   "habilidad": "Opinión",
+   "pagina": 14,
+   "capitulo": "Compañeros de aventura",
+   "cita": "no me atrevo a volver solo a ese lugar"
+  },
+  {
+   "enunciado": "¿Qué opinas de que Joselote no se rindiera al buscar a Segundo?",
+   "correcta": "Es valioso, porque su esfuerzo ayudó a encontrarlo.",
+   "distractores": [
+    "Es inútil, porque nunca encontraron al hermano.",
+    "Es egoísta, porque solo quería ganar más dinero.",
+    "Es exagerado, porque a nadie le importaba Jacinta."
+   ],
+   "habilidad": "Opinión",
+   "pagina": 22,
+   "capitulo": "Buscando a Segundo",
+   "cita": "Pero Joselote no quería darse por vencido"
+  },
+  {
+   "enunciado": "¿Qué valor mostró el tío Abelardo cuando los niños terminaron de limpiar?",
+   "correcta": "Responsabilidad, porque cumplió su promesa.",
+   "distractores": [
+    "Egoísmo, porque se quedó con todo el dinero.",
+    "Valentía, porque enfrentó solo al fantasma.",
+    "Paciencia, porque esperó un año para pagarles."
+   ],
+   "habilidad": "Opinión",
+   "pagina": 28,
+   "capitulo": "De vuelta al colegio",
+   "cita": "como había prometido les pagó por lo que habían hecho"
+  },
+  {
+   "enunciado": "¿Qué nos invita a valorar la señorita Mercedes al hablar de las vacaciones?",
+   "correcta": "Lo que tenemos, porque no todos pueden descansar.",
+   "distractores": [
+    "La playa, porque sin ella no hay vacaciones.",
+    "El dinero, porque sirve para viajar más lejos.",
+    "El colegio, porque es mejor no tener vacaciones."
+   ],
+   "habilidad": "Opinión",
+   "pagina": 29,
+   "capitulo": "De vuelta al colegio",
+   "cita": "Hay mucha gente que no tiene ninguna posibilidad de salir a descansar en verano."
+  },
+  {
+   "enunciado": "¿Qué nos enseña que Jacinta se viera hermosa cuando la miraban un rato?",
+   "correcta": "Que hay que conocer a alguien antes de juzgarlo.",
+   "distractores": [
+    "Que las personas feas siempre tienen malas ideas.",
+    "Que la belleza es más importante que la amistad.",
+    "Que solo debemos confiar en lo que dice un espejo."
+   ],
+   "habilidad": "Opinión",
+   "pagina": 18,
+   "capitulo": "La niña fantasma",
+   "cita": "cuando la gente me mira un rato, me empiezo a poner bonita"
+  }
+ ],
+ "desarrollo": [
+  {
+   "contexto": "Jacinta llevaba muchos años atrapada en el subterráneo y quienes la veían salían arrancando. Efraín y sus amigos también sintieron miedo, pero decidieron escucharla.",
+   "pregunta": "¿Qué opinas de la decisión de los niños de escuchar y ayudar a Jacinta? ¿Qué enseñanza te deja su actitud?",
+   "inicios": [
+    "Opino que:",
+    "La enseñanza que me deja su actitud es:"
+   ],
+   "rubrica": [
+    "Expresa una opinión clara sobre la decisión de los niños, la justifica con hechos de la historia y extrae una enseñanza reflexiva sobre la empatía o la valentía.",
+    "Expresa una opinión, pero su fundamentación es incompleta, o menciona la enseñanza sin argumentar su opinión.",
+    "Emite una opinión que no se relaciona con el texto. La enseñanza no es coherente con la narración."
+   ],
+   "esperada": "Opina y justifica con la historia. Por ejemplo: fue una buena decisión, porque Jacinta estaba sola y necesitaba encontrar a su hermano. Enseñanza posible: ayudar a otros aunque sintamos miedo, o escuchar antes de juzgar. Se acepta una opinión distinta si está bien justificada.",
+   "pagina": 18,
+   "cita": "¡Por favor, no me dejen sola, ayúdenme, no les voy a hacer daño!",
+   "capitulo": "La niña fantasma"
+  },
+  {
+   "contexto": "El Sopita buscó a su hermana Jacinta durante muchos años. Cuando por fin se reencontraron, conversaron largo rato y pudieron despedirse.",
+   "pregunta": "¿Por qué fue importante este reencuentro para los dos hermanos? ¿Qué enseñanza te deja su historia sobre no rendirse?",
+   "inicios": [
+    "El reencuentro fue importante porque:",
+    "La enseñanza que me deja su historia es:"
+   ],
+   "rubrica": [
+    "Explica por qué el reencuentro fue importante para ambos hermanos y redacta una reflexión personal coherente sobre no rendirse.",
+    "Explica por qué el reencuentro fue importante, pero no logra formular una enseñanza personal clara, o viceversa.",
+    "La explicación y/o enseñanza no presentan relación con la narración."
+   ],
+   "esperada": "Explica que Jacinta pudo irse en paz y que el Sopita supo lo que le ocurrió y pudo despedirse. Enseñanza posible: no rendirse cuando algo o alguien es importante para nosotros.",
+   "pagina": 27,
+   "cita": "La fantasma Jacinta y su hermano hablaron largo rato.",
+   "capitulo": "La liberación"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+
+# libros (derechos de autor), pruebas (claves de respuesta) y originales de la profesora
+biblioteca/
+pruebas/
+salida/
+*.pdf
+L. C - *.docx
+~$*
+*:Zone.Identifier
