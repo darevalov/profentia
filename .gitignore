@@ -2,7 +2,10 @@
 __pycache__/
 
 # libros (derechos de autor), pruebas (claves de respuesta) y originales de la profesora
-biblioteca/
+# de la biblioteca solo se versionan los bancos de preguntas, no los libros
+biblioteca/**
+!biblioteca/**/
+!biblioteca/**/*_preguntas.json
 pruebas/
 salida/
 *.pdf
